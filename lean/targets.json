@@ -24,6 +24,30 @@
           "value": "最长 Jordan 链决定最优谱响应中的线宽指数，链的条数决定实现该响应所需的最少独立耗散方向数。"
         }
       },
+      "review": {
+        "boundary_cases": "The least allowed values are two chains and maximum length two. Repeated maximal blocks and singleton blocks are permitted. Zero linewidth and all-singleton partitions are excluded. At the eigenvalue the matrix is singular, so the inverse identity applies only off that point.",
+        "correspondence": {
+          "conclusion": "For all admissible matrices the target specifies the exact nonsingular domain, finite resolvent sum, nonzero leading coefficient, spectral upper bound and rank lower bound. For each parameter choice it supplies one admissible matrix meeting both bounds.",
+          "correspondence": "The finite dependent sum indexes exactly all block positions. A basis shift for all powers realizes the Jordan partition. The unit test for the shifted matrix, finite sum, and top power encode the pole domain and leading coefficient. The final existential shares its witness between both equalities.",
+          "definitions": "Equations (6), (8)–(10), and (14)–(16) supply the loss sign, shifted matrix, linewidth, resolvent, leading coefficient, and spectral matrix norm. The target uses usual complex matrices and their Euclidean operator norm.",
+          "hypotheses": "Fix a sole complex eigenvalue with positive linewidth and a positive integer block partition with at least two chains and maximum block size at least two. Admissibility requires positive semidefinite loss and that exact full-space Jordan type.",
+          "reviewer": "site-review-VaVeVCdv0NdieE9Tjh2ilAy7aphyHBl9Vn-kiBCgG2E",
+          "scope": "The frozen specialization excludes spectator eigenvalues, the single-chain case, and partitions whose largest block has length one. It concerns the Euclidean spectral norm and allows arbitrary positive block sizes within the stated maximum.",
+          "source_statement": "Page 6, Section VIII, final paragraph of arXiv:2610.31268v1 asks whether analogous bounds exist and whether rank-one loss remains optimal. The frozen README states the precise sole-eigenvalue specialization of both questions."
+        },
+        "dependencies": "The target imports Mathlib and fixes the L2 operator norm scope. Equations (49) and (53) establish the paper’s single-chain result. The pinned TrureTuring theorem at lines 711–752 supplies the complete fragmented specialization.",
+        "domains": "The matrices act on the full finite complex coordinate space of all block positions. Chain lengths are positive naturals and the quantifiers over eigenvalues and resolvent variables range over the complex numbers. Rank is complex-linear.",
+        "evidence": {
+          "audit_sha256": "76374c6a506a3ddb5ec6b6d9edbc0f37ec9e2af5b9ea88c1ff354b0185d351a2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cbace9811852c945ea041729392bd5406faaf944eaff7cfd8d78234cf492e58d"
+        },
+        "nonvacuity": "The target requires one admissible matrix for each allowed choice of eigenvalue and partition. The fixed declaration applies its block witness to every such choice and exhibits both equalities at that matrix.",
+        "preparer": "site-publication-4d79956108b9f15030c94325d5cd7e2eeeb1c568",
+        "reviewer": "site-review-VaVeVCdv0NdieE9Tjh2ilAy7aphyHBl9Vn-kiBCgG2E",
+        "source_sha256": "e03c8ec8d71cd22f17c5493757e48accbb505c7e57602274f130ba60383fb076",
+        "target_digest": "c5707f955893aef1aca24614f988a3eb647f4e20539b4d5ec0651a044095d72d"
+      },
       "source": {
         "authors": [
           "Jan Wiersig"
@@ -34,7 +58,7 @@
         "revision": "4d79956108b9f15030c94325d5cd7e2eeeb1c568",
         "sha256": "e03c8ec8d71cd22f17c5493757e48accbb505c7e57602274f130ba60383fb076"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c5707f955893aef1aca24614f988a3eb647f4e20539b4d5ec0651a044095d72d"
     }
   }

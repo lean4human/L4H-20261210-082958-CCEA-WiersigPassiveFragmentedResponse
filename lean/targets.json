@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-082958-CCEA-WiersigPassiveFragmentedResponse",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix $E\\in\\mathbb{C}$ with linewidth $\\beta=-2\\operatorname{Im}E>0$. Prescribe $b\\ge 2$ positive Jordan block sizes $m_1,\\ldots,m_b$, with $p=\\max_j m_j\\ge 2$ and $n=\\sum_{j=1}^b m_j$.\n\nIf $H\\in\\mathbb{C}^{n\\times n}$ has sole eigenvalue $E$, exactly the prescribed multiset of Jordan block sizes, and positive semidefinite loss $\\Gamma(H)=i(H-H^*)$, call $H$ admissible. In the resolvent $(zI-H)^{-1}$, denote the coefficient of $(z-E)^{-p}$ by $C_{-p}(H)$. The spectral response strength is $\\xi(H)=\\|C_{-p}(H)\\|_2$.\n\nShow that for every admissible $H$, writing $N=H-EI$, the resolvent exists exactly for $z\\ne E$ and satisfies\n$$\n(zI-H)^{-1}=\\sum_{k=0}^{p-1}\\frac{N^k}{(z-E)^{k+1}} \\qquad (z\\ne E).\n$$\nIn particular $C_{-p}(H)=N^{p-1}\\ne 0$. Establish the sharp bounds\n$$\n\\xi(H)\\le\\beta^{p-1},\\qquad \\operatorname{rank}_{\\mathbb{C}}\\Gamma(H)\\ge b.\n$$\n\nFor every prescribed $E$ and partition as above, show that a single admissible $H$ attains both equalities. Thus the maximum response is attained at the minimum feasible loss rank $b$, and rank-one loss is infeasible in this setting.",
+          "title": "Sharp passive response and minimum loss rank at a fragmented exceptional point with a sole eigenvalue",
+          "value": "The longest Jordan chain fixes the power of the linewidth in the optimal response. The number of chains fixes the minimum number of independent dissipative directions needed to attain that response."
+        },
+        "zh": {
+          "statement": "任取 $E\\in\\mathbb{C}$，其线宽 $\\beta=-2\\operatorname{Im}E>0$。给定 $b\\ge 2$ 个正整数 Jordan 块尺寸 $m_1,\\ldots,m_b$，记 $p=\\max_j m_j\\ge 2$，$n=\\sum_{j=1}^b m_j$。\n\n如果 $H\\in\\mathbb{C}^{n\\times n}$ 的唯一特征值为 $E$，Jordan 块尺寸（计重数）恰为所给的尺寸，且损耗矩阵 $\\Gamma(H)=i(H-H^*)$ 为半正定，就称 $H$ 为容许矩阵。记预解式 $(zI-H)^{-1}$ 中 $(z-E)^{-p}$ 的系数为 $C_{-p}(H)$，谱响应强度定义为 $\\xi(H)=\\|C_{-p}(H)\\|_2$。\n\n证明对任意容许矩阵 $H$，令 $N=H-EI$，则预解式恰在 $z\\ne E$ 时存在，且满足\n$$\n(zI-H)^{-1}=\\sum_{k=0}^{p-1}\\frac{N^k}{(z-E)^{k+1}} \\qquad (z\\ne E).\n$$\n因此 $C_{-p}(H)=N^{p-1}\\ne 0$。证明以下两个锐界。\n$$\n\\xi(H)\\le\\beta^{p-1},\\qquad \\operatorname{rank}_{\\mathbb{C}}\\Gamma(H)\\ge b.\n$$\n\n证明对每个满足上述条件的 $E$ 和分拆，都有同一个容许矩阵 $H$ 同时达到两个等号。因此最小可行损耗秩 $b$ 已能实现最大谱响应，而秩一损耗在此情形下不可行。",
+          "title": "唯一特征值下碎片化奇异点的被动谱响应锐界与最小损耗秩",
+          "value": "最长 Jordan 链决定最优谱响应中的线宽指数，链的条数决定实现该响应所需的最少独立耗散方向数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jan Wiersig"
+        ],
+        "locator": "Page 6, §VIII (Conclusion), final paragraph beginning “An interesting open direction is the extension to fragmented EPs [43, 44]”.",
+        "path": "README.md",
+        "prior_credit": "Jan Wiersig posed the two questions for fragmented exceptional points. His equations (49) and (53) settle the single-chain case. The cited TrureTuring theorem settles the sole-eigenvalue specialization for every prescribed fragmented partition and proves simultaneous attainment of the sharp response and minimum loss rank.",
+        "revision": "4d79956108b9f15030c94325d5cd7e2eeeb1c568",
+        "sha256": "e03c8ec8d71cd22f17c5493757e48accbb505c7e57602274f130ba60383fb076"
+      },
+      "state": "preparing",
+      "target_digest": "c5707f955893aef1aca24614f988a3eb647f4e20539b4d5ec0651a044095d72d"
+    }
+  }
 }

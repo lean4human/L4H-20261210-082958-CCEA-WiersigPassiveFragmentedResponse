@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix $E\\in\\mathbb{C}$ with linewidth $\\beta=-2\\operatorname{Im}E>0$. Prescribe $b\\ge 2$ positive Jordan block sizes $m_1,\\ldots,m_b$, with $p=\\max_j m_j\\ge 2$ and $n=\\sum_{j=1}^b m_j$.",
+      "id": "parameters",
+      "lean_fragment": "∀ {b p : ℕ} (m : Fin b → ℕ+)\n    (_hb : 2 ≤ b) (hp : 2 ≤ p) (hm : ∀ j, (m j : ℕ) ≤ p)\n    (hmax : ∃ j, (m j : ℕ) = p) (E : ℂ) (hβ : 0 < -2 * E.im),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $H\\in\\mathbb{C}^{n\\times n}$ has sole eigenvalue $E$, exactly the prescribed multiset of Jordan block sizes, and positive semidefinite loss $\\Gamma(H)=i(H-H^*)$, call $H$ admissible. In the resolvent $(zI-H)^{-1}$, denote the coefficient of $(z-E)^{-p}$ by $C_{-p}(H)$. The spectral response strength is $\\xi(H)=\\|C_{-p}(H)\\|_2$.",
+      "id": "admissibility",
+      "lean_fragment": "let admissible := fun H : Matrix (WiersigPositions m) (WiersigPositions m) ℂ =>\n        (Complex.I • (H - Hᴴ)).PosSemidef ∧\n        ∃ B : Basis (Σ j, Fin (m j)) ℂ (WiersigPositions m → ℂ),\n          ∀ (k : ℕ) (j : Fin b) (a : Fin (m j)),\n            ((H - E • (1 : Matrix (WiersigPositions m) (WiersigPositions m) ℂ)) ^ k) *ᵥ B ⟨j, a⟩ =\n              if h : a.val + k < m j then B ⟨j, ⟨a.val + k, h⟩⟩ else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The adjoint $H^*$ and the operator norm $\\|\\cdot\\|_2$ use the standard Euclidean inner product on $\\mathbb{C}^n$. The prescribed chains span $\\mathbb{C}^n$, and blocks of size $1$ are allowed. Matrix rank is over $\\mathbb{C}$.",
+      "id": "euclidean-geometry",
+      "lean_fragment": "open scoped Matrix MatrixOrder ComplexOrder Matrix.Norms.L2Operator\nopen Matrix Module\n\nprivate abbrev WiersigPositions {b : ℕ} (m : Fin b → ℕ+) := Σ j, Fin (m j)\n\n/-- Sharp Euclidean resolvent response and minimum loss rank for a prescribed\nfragmented Jordan partition at a sole eigenvalue. -/\ndef wishpool_target_prop : Prop :=\n  ∀ {b p : ℕ} (m : Fin b → ℕ+)\n    (_hb : 2 ≤ b) (hp : 2 ≤ p) (hm : ∀ j, (m j : ℕ) ≤ p)\n    (hmax : ∃ j, (m j : ℕ) = p) (E : ℂ) (hβ : 0 < -2 * E.im),\n      let admissible := fun H : Matrix (WiersigPositions m) (WiersigPositions m) ℂ =>\n        (Complex.I • (H - Hᴴ)).PosSemidef ∧\n        ∃ B : Basis (Σ j, Fin (m j)) ℂ (WiersigPositions m → ℂ),\n          ∀ (k : ℕ) (j : Fin b) (a : Fin (m j)),\n            ((H - E • (1 : Matrix (WiersigPositions m) (WiersigPositions m) ℂ)) ^ k) *ᵥ B ⟨j, a⟩ =\n              if h : a.val + k < m j then B ⟨j, ⟨a.val + k, h⟩⟩ else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every admissible $H$, writing $N=H-EI$, the resolvent exists exactly for $z\\ne E$ and satisfies\n$$\n(zI-H)^{-1}=\\sum_{k=0}^{p-1}\\frac{N^k}{(z-E)^{k+1}} \\qquad (z\\ne E).\n$$",
+      "id": "resolvent",
+      "lean_fragment": "(∀ H, admissible H →\n        let N := H - E • (1 : Matrix (WiersigPositions m) (WiersigPositions m) ℂ)\n        N ^ (p - 1) ≠ 0 ∧\n        ‖N ^ (p - 1)‖ ≤ (-2 * E.im) ^ (p - 1) ∧\n        b ≤ (Complex.I • (H - Hᴴ)).rank ∧\n        (∀ z : ℂ, ¬ IsUnit (z • (1 : Matrix (WiersigPositions m) (WiersigPositions m) ℂ) - H) ↔ z = E) ∧\n        ∀ z : ℂ, z ≠ E → (z • (1 : Matrix (WiersigPositions m) (WiersigPositions m) ℂ) - H)⁻¹ =\n          ∑ k ∈ Finset.range p, ((z - E)⁻¹) ^ (k + 1) • N ^ k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In particular $C_{-p}(H)=N^{p-1}\\ne 0$. Establish the sharp bounds",
+      "id": "leading-coefficient",
+      "lean_fragment": "let N := H - E • (1 : Matrix (WiersigPositions m) (WiersigPositions m) ℂ)\n        N ^ (p - 1) ≠ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\xi(H)\\le\\beta^{p-1},\\qquad \\operatorname{rank}_{\\mathbb{C}}\\Gamma(H)\\ge b.\n$$",
+      "id": "response-ceiling",
+      "lean_fragment": "‖N ^ (p - 1)‖ ≤ (-2 * E.im) ^ (p - 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\xi(H)\\le\\beta^{p-1},\\qquad \\operatorname{rank}_{\\mathbb{C}}\\Gamma(H)\\ge b.\n$$",
+      "id": "rank-floor",
+      "lean_fragment": "b ≤ (Complex.I • (H - Hᴴ)).rank ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every prescribed $E$ and partition as above, show that a single admissible $H$ attains both equalities. Thus the maximum response is attained at the minimum feasible loss rank $b$, and rank-one loss is infeasible in this setting.",
+      "id": "joint-attainment",
+      "lean_fragment": "(∃ H, admissible H ∧\n        ‖(H - E • (1 : Matrix (WiersigPositions m) (WiersigPositions m) ℂ)) ^ (p - 1)‖ = (-2 * E.im) ^ (p - 1) ∧\n        (Complex.I • (H - Hᴴ)).rank = b)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4d79956108b9f15030c94325d5cd7e2eeeb1c568",
+  "reading": {
+    "en": {
+      "contribution": "For every prescribed partition at a sole eigenvalue of positive linewidth, the target identifies the leading resolvent coefficient, bounds its spectral norm and the loss rank, and requires one admissible matrix attaining both bounds.",
+      "credit": "Jan Wiersig posed both questions in the closing paragraph of Section VIII of arXiv:2610.31268v1 and proved the single-chain result. The pinned TrureTuring declaration proves the sole-eigenvalue fragmented specialization.",
+      "motivation": "Wiersig asks whether passive response bounds and rank-one optimality extend to fragmented exceptional points. For a collision that fills the entire space, fixing the partition separates the roles of the longest chain and the number of chains.",
+      "statement": "Fix $E\\in\\mathbb{C}$ with linewidth $\\beta=-2\\operatorname{Im}E>0$. Prescribe $b\\ge 2$ positive Jordan block sizes $m_1,\\ldots,m_b$, with $p=\\max_j m_j\\ge 2$ and $n=\\sum_{j=1}^b m_j$.\n\nIf $H\\in\\mathbb{C}^{n\\times n}$ has sole eigenvalue $E$, exactly the prescribed multiset of Jordan block sizes, and positive semidefinite loss $\\Gamma(H)=i(H-H^*)$, call $H$ admissible. In the resolvent $(zI-H)^{-1}$, denote the coefficient of $(z-E)^{-p}$ by $C_{-p}(H)$. The spectral response strength is $\\xi(H)=\\|C_{-p}(H)\\|_2$.\n\nShow that for every admissible $H$, writing $N=H-EI$, the resolvent exists exactly for $z\\ne E$ and satisfies\n$$\n(zI-H)^{-1}=\\sum_{k=0}^{p-1}\\frac{N^k}{(z-E)^{k+1}} \\qquad (z\\ne E).\n$$\nIn particular $C_{-p}(H)=N^{p-1}\\ne 0$. Establish the sharp bounds\n$$\n\\xi(H)\\le\\beta^{p-1},\\qquad \\operatorname{rank}_{\\mathbb{C}}\\Gamma(H)\\ge b.\n$$\n\nFor every prescribed $E$ and partition as above, show that a single admissible $H$ attains both equalities. Thus the maximum response is attained at the minimum feasible loss rank $b$, and rank-one loss is infeasible in this setting.",
+      "title": "Sharp passive response and minimum loss rank at a fragmented exceptional point with a sole eigenvalue"
+    },
+    "zh": {
+      "contribution": "对每个具有正线宽的唯一特征值和每个指定分拆，冻结目标确定预解式的最高阶 Laurent 系数，给出其谱范数上界和损耗秩下界，并要求同一容许矩阵达到两个等号。",
+      "credit": "Jan Wiersig 在 arXiv:2610.31268v1 第 VIII 节末段提出两个子问，并在同文证明单链结论。唯一特征值下的碎片化情形由固定提交中的 TrureTuring 声明证明。",
+      "motivation": "Jan Wiersig 询问被动谱响应界与秩一损耗最优性是否能推广到碎片化奇异点。固定占满整个空间的 Jordan 分拆，可以区分最长链与链条数对响应和耗散的作用。",
+      "statement": "任取 $E\\in\\mathbb{C}$，其线宽 $\\beta=-2\\operatorname{Im}E>0$。给定 $b\\ge 2$ 个正整数 Jordan 块尺寸 $m_1,\\ldots,m_b$，记 $p=\\max_j m_j\\ge 2$，$n=\\sum_{j=1}^b m_j$。\n\n如果 $H\\in\\mathbb{C}^{n\\times n}$ 的唯一特征值为 $E$，Jordan 块尺寸（计重数）恰为所给的尺寸，且损耗矩阵 $\\Gamma(H)=i(H-H^*)$ 为半正定，就称 $H$ 为容许矩阵。记预解式 $(zI-H)^{-1}$ 中 $(z-E)^{-p}$ 的系数为 $C_{-p}(H)$，谱响应强度定义为 $\\xi(H)=\\|C_{-p}(H)\\|_2$。\n\n证明对任意容许矩阵 $H$，令 $N=H-EI$，则预解式恰在 $z\\ne E$ 时存在，且满足\n$$\n(zI-H)^{-1}=\\sum_{k=0}^{p-1}\\frac{N^k}{(z-E)^{k+1}} \\qquad (z\\ne E).\n$$\n因此 $C_{-p}(H)=N^{p-1}\\ne 0$。证明以下两个锐界。\n$$\n\\xi(H)\\le\\beta^{p-1},\\qquad \\operatorname{rank}_{\\mathbb{C}}\\Gamma(H)\\ge b.\n$$\n\n证明对每个满足上述条件的 $E$ 和分拆，都有同一个容许矩阵 $H$ 同时达到两个等号。因此最小可行损耗秩 $b$ 已能实现最大谱响应，而秩一损耗在此情形下不可行。",
+      "title": "唯一特征值下碎片化奇异点的被动谱响应锐界与最小损耗秩"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082958-CCEA-WiersigPassiveFragmentedResponse",
+  "review_scope": {
+    "boundary_cases": "The least allowed values are two chains and maximum length two. Repeated maximal blocks and singleton blocks are permitted. Zero linewidth and all-singleton partitions are excluded. At the eigenvalue the matrix is singular, so the inverse identity applies only off that point.",
+    "correspondence": {
+      "conclusion": "For all admissible matrices the target specifies the exact nonsingular domain, finite resolvent sum, nonzero leading coefficient, spectral upper bound and rank lower bound. For each parameter choice it supplies one admissible matrix meeting both bounds.",
+      "correspondence": "The finite dependent sum indexes exactly all block positions. A basis shift for all powers realizes the Jordan partition. The unit test for the shifted matrix, finite sum, and top power encode the pole domain and leading coefficient. The final existential shares its witness between both equalities.",
+      "definitions": "Equations (6), (8)–(10), and (14)–(16) supply the loss sign, shifted matrix, linewidth, resolvent, leading coefficient, and spectral matrix norm. The target uses usual complex matrices and their Euclidean operator norm.",
+      "hypotheses": "Fix a sole complex eigenvalue with positive linewidth and a positive integer block partition with at least two chains and maximum block size at least two. Admissibility requires positive semidefinite loss and that exact full-space Jordan type.",
+      "reviewer": "site-review-VaVeVCdv0NdieE9Tjh2ilAy7aphyHBl9Vn-kiBCgG2E",
+      "scope": "The frozen specialization excludes spectator eigenvalues, the single-chain case, and partitions whose largest block has length one. It concerns the Euclidean spectral norm and allows arbitrary positive block sizes within the stated maximum.",
+      "source_statement": "Page 6, Section VIII, final paragraph of arXiv:2610.31268v1 asks whether analogous bounds exist and whether rank-one loss remains optimal. The frozen README states the precise sole-eigenvalue specialization of both questions."
+    },
+    "dependencies": "The target imports Mathlib and fixes the L2 operator norm scope. Equations (49) and (53) establish the paper’s single-chain result. The pinned TrureTuring theorem at lines 711–752 supplies the complete fragmented specialization.",
+    "domains": "The matrices act on the full finite complex coordinate space of all block positions. Chain lengths are positive naturals and the quantifiers over eigenvalues and resolvent variables range over the complex numbers. Rank is complex-linear.",
+    "nonvacuity": "The target requires one admissible matrix for each allowed choice of eigenvalue and partition. The fixed declaration applies its block witness to every such choice and exhibits both equalities at that matrix.",
+    "preparer": "site-publication-4d79956108b9f15030c94325d5cd7e2eeeb1c568",
+    "reviewer": "site-review-VaVeVCdv0NdieE9Tjh2ilAy7aphyHBl9Vn-kiBCgG2E",
+    "source_sha256": "e03c8ec8d71cd22f17c5493757e48accbb505c7e57602274f130ba60383fb076",
+    "target_digest": "c5707f955893aef1aca24614f988a3eb647f4e20539b4d5ec0651a044095d72d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jan Wiersig"
+    ],
+    "locator": "Page 6, §VIII (Conclusion), final paragraph beginning “An interesting open direction is the extension to fragmented EPs [43, 44]”.",
+    "path": "README.md",
+    "prior_credit": "Jan Wiersig posed the two questions for fragmented exceptional points. His equations (49) and (53) settle the single-chain case. The cited TrureTuring theorem settles the sole-eigenvalue specialization for every prescribed fragmented partition and proves simultaneous attainment of the sharp response and minimum loss rank.",
+    "revision": "4d79956108b9f15030c94325d5cd7e2eeeb1c568",
+    "sha256": "e03c8ec8d71cd22f17c5493757e48accbb505c7e57602274f130ba60383fb076"
+  },
+  "source_digest": "e03c8ec8d71cd22f17c5493757e48accbb505c7e57602274f130ba60383fb076",
+  "sources": {
+    "README.md": {
+      "sha256": "e03c8ec8d71cd22f17c5493757e48accbb505c7e57602274f130ba60383fb076"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix MatrixOrder ComplexOrder Matrix.Norms.L2Operator\nopen Matrix Module\n\nprivate abbrev WiersigPositions {b : ℕ} (m : Fin b → ℕ+) := Σ j, Fin (m j)\n\n/-- Sharp Euclidean resolvent response and minimum loss rank for a prescribed\nfragmented Jordan partition at a sole eigenvalue. -/\ndef wishpool_target_prop : Prop :=\n  ∀ {b p : ℕ} (m : Fin b → ℕ+)\n    (_hb : 2 ≤ b) (hp : 2 ≤ p) (hm : ∀ j, (m j : ℕ) ≤ p)\n    (hmax : ∃ j, (m j : ℕ) = p) (E : ℂ) (hβ : 0 < -2 * E.im),\n      let admissible := fun H : Matrix (WiersigPositions m) (WiersigPositions m) ℂ =>\n        (Complex.I • (H - Hᴴ)).PosSemidef ∧\n        ∃ B : Basis (Σ j, Fin (m j)) ℂ (WiersigPositions m → ℂ),\n          ∀ (k : ℕ) (j : Fin b) (a : Fin (m j)),\n            ((H - E • (1 : Matrix (WiersigPositions m) (WiersigPositions m) ℂ)) ^ k) *ᵥ B ⟨j, a⟩ =\n              if h : a.val + k < m j then B ⟨j, ⟨a.val + k, h⟩⟩ else 0\n      (∀ H, admissible H →\n        let N := H - E • (1 : Matrix (WiersigPositions m) (WiersigPositions m) ℂ)\n        N ^ (p - 1) ≠ 0 ∧\n        ‖N ^ (p - 1)‖ ≤ (-2 * E.im) ^ (p - 1) ∧\n        b ≤ (Complex.I • (H - Hᴴ)).rank ∧\n        (∀ z : ℂ, ¬ IsUnit (z • (1 : Matrix (WiersigPositions m) (WiersigPositions m) ℂ) - H) ↔ z = E) ∧\n        ∀ z : ℂ, z ≠ E → (z • (1 : Matrix (WiersigPositions m) (WiersigPositions m) ℂ) - H)⁻¹ =\n          ∑ k ∈ Finset.range p, ((z - E)⁻¹) ^ (k + 1) • N ^ k) ∧\n      (∃ H, admissible H ∧\n        ‖(H - E • (1 : Matrix (WiersigPositions m) (WiersigPositions m) ℂ)) ^ (p - 1)‖ = (-2 * E.im) ^ (p - 1) ∧\n        (Complex.I • (H - Hᴴ)).rank = b)\n",
+    "state": "preparing",
+    "target_digest": "c5707f955893aef1aca24614f988a3eb647f4e20539b4d5ec0651a044095d72d"
+  },
+  "target_id": "proposition"
+}

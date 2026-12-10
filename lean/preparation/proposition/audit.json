@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A size-one block is allowed alongside a maximal block. Ties for the maximum are permitted by the existential maximum condition.",
+      "clause": "parameters",
+      "conclusion": "Both the bounds and the joint existence claim hold for each such parameter tuple. Fixed labels for the chains allow any ordering of the prescribed multiset.",
+      "definitions": "Fin b indexes the chains. The dependent sum of Fin (m j) has cardinality equal to the sum of all prescribed block sizes.",
+      "dependencies": "The coordinate type is defined on line 6 of Target. The linewidth convention comes from paper equation (10). The finite partition encodes the specialization recorded in the archive.",
+      "hypotheses": "The premises give b at least two, p at least two, every size at most p, a block of size p, and positive minus twice the imaginary part of E.",
+      "nonvacuity": "The allowed parameters include two blocks with sizes two and one and E equal to negative imaginary unit. The final existential ensures admissibility for every such choice.",
+      "quantifiers": "The outer universal binders fix arbitrary natural b and p, a positive block-size family m, and a complex E before either conclusion.",
+      "scope_and_credit": "The paper treats one full-order chain in Section II. Its closing question motivates the several-chain partition spanning the same full coordinate space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero power acts as identity. At or beyond the end of each chain the shifted vector is zero, including every positive power on a singleton chain.",
+      "clause": "admissibility",
+      "conclusion": "The shift law prescribes exactly the given Jordan blocks and implies nilpotence of the shifted matrix, leaving E as the sole eigenvalue.",
+      "definitions": "Complex.I times the difference between H and its conjugate transpose is the loss from equation (6). The basis shifts by one under the shifted matrix until the end of each chain.",
+      "dependencies": "Paper equations (6), (8) and (38) specify the sign, shift and positive semidefiniteness. The complete chain basis is the frozen encoding of the fragmented type.",
+      "hypotheses": "Positive semidefiniteness is required in standard coordinates for the loss. The entire chain basis spans the underlying vector space, and no orthogonality condition is imposed on that basis.",
+      "nonvacuity": "The joint witness in the target is itself admissible, and the pinned declaration explicitly supplies it for each prescribed parameter choice.",
+      "quantifiers": "For a matrix H on the chosen space, admissibility demands one full linear basis whose vectors satisfy the shift law for every power and each block position.",
+      "scope_and_credit": "This is passivity on the entire space. The larger-space discussion in Section VIII identifies extra spectral projectors when spectator modes are present.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton contributes one standard coordinate. The chain basis may be nonorthogonal, so the norm is evaluated in the standard inner product.",
+      "clause": "euclidean-geometry",
+      "conclusion": "The response norm uses Euclidean geometry and the loss rank measures the dimension of the complex column space.",
+      "definitions": "The matrix conjugate transpose is H star in standard coordinates, and the scoped L2 operator norm is the induced Euclidean spectral norm.",
+      "dependencies": "Mathlib provides the conjugate transpose, the finite complex matrix rank, and the matrix L2 operator norm scope used in the target.",
+      "hypotheses": "A full complex linear chain basis is needed for the Jordan type. The standard inner product is fixed independently of that basis.",
+      "nonvacuity": "The ambient coordinate space is nonzero because b is at least two and the sizes are positive. The witness exists in this same Euclidean coordinate space.",
+      "quantifiers": "The same standard Euclidean conventions apply to every admissible H and to the matrix required in the final existential.",
+      "scope_and_credit": "The adjoint follows equation (6) and the spectral norm follows equation (16). The frozen norms apply that convention to the fragmented specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singular point E is covered by the equivalence and excluded from the inverse formula. The k equals zero term is the scalar inverse times identity.",
+      "clause": "resolvent",
+      "conclusion": "The matrix zI minus H is noninvertible exactly at E. At each other z the inverse is the sum indexed by k from zero through p minus one.",
+      "definitions": "N denotes H shifted by the scalar E times the identity. A scalar inverse power multiplying N to the k is the displayed division by the complex denominator.",
+      "dependencies": "The formal unit predicate captures invertibility of square complex matrices. The finite sum refines the paper’s equations (14)–(15) using the maximal block length.",
+      "hypotheses": "The admissible chain basis makes N nilpotent with N to the p equal to zero. The inverse formula also requires z distinct from E.",
+      "nonvacuity": "There is an admissible H for every fixed parameter tuple, and the punctured complex plane contains evaluation points for every E.",
+      "quantifiers": "For each admissible H, the singularity equivalence holds for every complex z and the displayed inverse identity holds for every z distinct from E.",
+      "scope_and_credit": "The paper gives the resolvent and terminating Laurent series in the full-order case. The frozen archive changes the termination index to the longest specified chain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even if several blocks have maximal size, the presence of any one of them guarantees this coefficient is nonzero.",
+      "clause": "leading-coefficient",
+      "conclusion": "The finite formula identifies the coefficient as the p minus one power of N. The explicit nonzero conjunct gives an exact pole order of p.",
+      "definitions": "The coefficient indexed by minus p multiplies the term with denominator (z minus E) to the power p. This comes from k equal to p minus one.",
+      "dependencies": "Equations (15)–(16) give the leading-coefficient convention. Target lines 22 and 26–27 together encode the corresponding leading term.",
+      "hypotheses": "The maximum-size block premise supplies a chain on which the p minus one iterate takes its initial basis vector to its last basis vector.",
+      "nonvacuity": "Every allowed partition contains a longest chain and the existence clause produces a matrix with that chain type.",
+      "quantifiers": "The highest coefficient is nonzero for every admissible matrix of the prescribed type. Its identification uses the universal resolvent formula off E.",
+      "scope_and_credit": "In the source single-chain computation the exponent is n minus one. The frozen fragmented specialization uses p minus one and imposes no rank-one requirement on that coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At maximum length two the exponent is one. Smaller blocks and multiple maximal blocks are included in the quantification.",
+      "clause": "response-ceiling",
+      "conclusion": "The norm is no greater than the linewidth to the power p minus one. The final existential shows this bound is sharp.",
+      "definitions": "The response is the Euclidean operator norm of the highest Laurent coefficient, which is the p minus one power of the shifted matrix.",
+      "dependencies": "Equation (16) fixes the norm and equation (49) gives the single-chain estimate. The pinned declaration proves the bound using the same norm for the fragmented case.",
+      "hypotheses": "The matrix has positive semidefinite loss and the exact fragmented type at the fixed complex eigenvalue with strictly positive linewidth.",
+      "nonvacuity": "The admissible matrix in the final existential attains the response ceiling for every allowed eigenvalue and partition.",
+      "quantifiers": "For each prescribed E and partition, every admissible matrix satisfies the response norm inequality.",
+      "scope_and_credit": "This answers the first closing question within the sole-eigenvalue specialization. The response bound applies to the spectral norm on the full space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When b equals two, all admissible losses have rank at least two. Each singleton block counts as one chain in the same lower bound.",
+      "clause": "rank-floor",
+      "conclusion": "The loss rank is at least b. The existence clause yields equality, so b is the minimum and rank one is infeasible in this scope.",
+      "definitions": "The rank is over the complex numbers and applies to the loss matrix from equation (6). The number b is the dimension of the eigenspace via the Jordan type.",
+      "dependencies": "Equation (53) identifies rank-one saturation for a single chain. The fragmented lower bound is a separate conjunct in the pinned theorem at line 724.",
+      "hypotheses": "The loss is positive semidefinite, the linewidth is positive, and the full-space chain basis prescribes at least two blocks.",
+      "nonvacuity": "The same matrix used to attain the response ceiling has rank exactly b, which makes the lower bound achievable.",
+      "quantifiers": "The loss rank inequality holds for every admissible H at the prescribed eigenvalue and for every allowed Jordan partition.",
+      "scope_and_credit": "The second closing question is answered for the sole-eigenvalue specialization by showing infeasibility of rank one and joint optimality at rank b.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness is required for all permitted partitions, including singleton blocks and ties for the largest block. No uniqueness condition is imposed.",
+      "clause": "joint-attainment",
+      "conclusion": "One H reaches the response ceiling and the loss-rank floor together. Hence the maximum response occurs already at the minimum feasible loss rank.",
+      "definitions": "The two equalities use the same shifted matrix response norm and the same complex rank of its loss matrix as in the universal clauses.",
+      "dependencies": "The paper’s equations (54)–(59) give single-chain attainment. The pinned TrureTuring declaration supplies the fragmented existence and simultaneous equalities.",
+      "hypotheses": "The existential witness must obey the whole admissibility definition, including positive semidefinite loss and the prescribed full-space Jordan chains.",
+      "nonvacuity": "The fixed proof calls block_witness at line 749 and supplies its same matrix with the chain basis and both exact equalities at line 752.",
+      "quantifiers": "For each allowed E and partition there exists one matrix H simultaneously satisfying admissibility and both equalities.",
+      "scope_and_credit": "Wiersig posed both questions in the closing paragraph. TrureTuring provides this joint answer within the stated sole-eigenvalue scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cbace9811852c945ea041729392bd5406faaf944eaff7cfd8d78234cf492e58d",
+  "repository": "lean4human/L4H-20261210-082958-CCEA-WiersigPassiveFragmentedResponse",
+  "reviewer_operation": "site-review-VaVeVCdv0NdieE9Tjh2ilAy7aphyHBl9Vn-kiBCgG2E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README specializes the two independently answerable questions in the final paragraph of Section VIII of arXiv:2610.31268v1 to a prescribed fragmented partition at one eigenvalue occupying the entire space. The eight clauses cover all parameter and positive linewidth hypotheses, admissibility, Euclidean conventions, the exact inverse domain and finite resolvent, the leading coefficient, both universal bounds, and the common witness. The shift and linewidth conventions are from equations (6), (8)–(10) and (14)–(16), with passivity from equation (38). Equations (49) and (53) concern the single-chain result. The two specialized answers are supplied by the fixed TrureTuring theorem. The nearby spectator-mode discussion describes a broader setting outside the frozen target.",
+  "source_digest": "e03c8ec8d71cd22f17c5493757e48accbb505c7e57602274f130ba60383fb076",
+  "target_id": "proposition"
+}
